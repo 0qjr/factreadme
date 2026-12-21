@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "weather-cli"
+version = "1.2.0"
+description = "Shows the weather of a city in the terminal"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "httpx[http2]>=0.28",
+    "rich ; python_version >= '3.12'",
+]
+
+[project.scripts]
+weather = "weather.cli:main"
+
+[project.urls]
+Repository = "https://github.com/example/weather-cli.git"

@@ -1,0 +1,17 @@
+{
+  "name": "@example/photo-wall",
+  "version": "0.3.0",
+  "description": "Displays the photos of a folder on a <wall>",
+  "license": "Apache-2.0",
+  "repository": "github:example/photo-wall",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "vite",
+    "prebuild": "node src/clean.js",
+    "build": "vite build | tee build.log",
+    "postinstall": "node src/clean.js",
+    "test:unit": "node --test"
+  },
+  "dependencies": { "express": "^5.0.0", "sharp": "^0.34.0" },
+  "devDependencies": { "vite": "^7.0.0" }
+}
