@@ -67,6 +67,12 @@ def test_missing_files_are_reported(find_differences):
     ]
 
 
+def test_example_documents_are_not_checked(find_differences):
+    readme = "````markdown\n```\nnpm run gone\n└── gone.py\n```\n````\n`npm run gone`"
+
+    assert find_differences(readme, {"package.json": PACKAGE}) == [(7, "missing_script")]
+
+
 def test_variables_are_compared_in_both_directions(find_differences):
     readme = "`API_KEY` `OLD_NAME` `USED_IN_CODE`"
     files = {".env.example": "API_KEY=\nNEW_NAME=\n", "main.py": "print('USED_IN_CODE')"}

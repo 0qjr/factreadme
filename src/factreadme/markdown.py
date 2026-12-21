@@ -3,7 +3,8 @@ from dataclasses import dataclass
 from typing import Literal
 
 SPECIAL_CHARACTERS = re.compile(r"([\\`*\[\]<>])|(?<!\w)(_)|(_)(?!\w)|^([#+-])(?=\s)")
-FENCE = re.compile(r"\s*(`{3,}|~{3,})")
+FENCE = re.compile(r"\s*(`{3,}|~{3,})\s*([\w-]*)")
+DOCUMENT_LANGUAGES = ("markdown", "md")
 CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)")
 LINK_TARGET = re.compile(r"\]\(\s*<?([^\s)>]+)")
 
@@ -37,14 +38,16 @@ def format_block(lines: list[str]) -> str:
 def list_excerpts(document: str) -> list[Excerpt]:
     excerpts = []
     fence = None
+    is_example = False
     for number, line in enumerate(document.splitlines(), start=1):
         marker = FENCE.match(line)
         if fence is None and marker:
             fence = marker[1]
+            is_example = marker[2].lower() in DOCUMENT_LANGUAGES
         elif fence is not None and marker and line.strip().startswith(fence):
             fence = None
         elif fence is not None:
-            excerpts.append(Excerpt(number, "block", line))
+            excerpts.extend([] if is_example else [Excerpt(number, "block", line)])
         else:
             excerpts.extend(read_text_line(number, line))
     return excerpts
